@@ -1,0 +1,47 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+
+# --- Editor / tool-local config ---
+.vscode/
+**/.claude/
+
+# --- Django local artifacts ---
+db.sqlite3
+staticfiles/
+
+# --- Env / secrets ---
+.env
+*.env
+
+# --- Node (if ever added) ---
+node_modules/
+
+# --- Generated / analysis output (not read by api_server.py, simulate.py, or the dashboard) ---
+openapi.json
+*.ipynb
+
+# raw & processed weather/observation datasets used only for offline analysis
+OBS_ASOS*.csv
+full_period_weather_datadriven.csv
+real_weather_processed.csv
+tomato_weather_processed.csv
+tomato2_weather_processed.csv
+tomato3_weather_processed.csv
+tmy_multiregion_summary.csv
+all_regions_validation.csv
+output_sim_results.csv
+production_year_result.csv
+validate_model_*.csv
+validate_model_summary.csv
+*.xlsx
+
+# validation/plotting scripts and their image output (not imported by the running app)
+plot_*.py
+validate_model.py
+preprocess_tomato*.py
+export_sim_results.py
+run_multiregion_tmy.py
+_region_worker.py
+*.png
