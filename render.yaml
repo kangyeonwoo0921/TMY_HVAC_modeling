@@ -1,0 +1,33 @@
+services:
+  # FastAPI 물리 시뮬레이션 서버
+  - type: web
+    name: smartfarm-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api_server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.15
+
+  # Django 대시보드 (위 FastAPI 서버를 브라우저에서 직접 호출)
+  - type: web
+    name: smartfarm-dashboard
+    runtime: python
+    plan: free
+    rootDir: pbl/gh_dashboard_prj
+    buildCommand: pip install -r ../../requirements.txt && python manage.py collectstatic --noinput
+    startCommand: gunicorn gh_dashboard_prj.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.15
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: smartfarm-dashboard.onrender.com
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        value: https://smartfarm-dashboard.onrender.com
+      - key: API_BASE_URL
+        value: https://smartfarm-api.onrender.com

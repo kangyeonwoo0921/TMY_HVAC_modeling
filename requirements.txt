@@ -13,6 +13,7 @@ django==5.2.8
 et-xmlfile==2.0.0
 fastapi==0.141.1
 fonttools==4.63.0
+gunicorn==23.0.0
 h11==0.16.0
 h5py==3.16.0
 httptools==0.8.0
@@ -48,4 +49,5 @@ urllib3==2.7.0
 uvicorn==0.52.1
 watchfiles==1.2.0
 websockets==17.0.1
+whitenoise==6.8.2
 xlrd==2.0.2
