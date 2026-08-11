@@ -33,10 +33,9 @@ from simulate import (
 logger = logging.getLogger("api_server")
 
 # /api/v1/simulate 안전장치 - 계산이 이 시간을 넘기면 504로 끊는다(무한루프/솔버 미수렴 대비).
-# 실측 결과 정상 케이스도 5~7초, 서버가 콜드 스타트인 첫 호출은 10초를 넘기기도 해서(서브프로세스
-# 기동 + pandas/numpy/CoolProp import + OneDrive 동기화 폴더 디스크 지연 등) 요청 스펙대로 10초로
-# 걸면 정상 요청까지 504로 끊길 수 있다. 진짜 무한루프/미수렴만 잡히도록 여유를 크게 둔다.
-SIMULATION_TIMEOUT_SECONDS = 25.0
+# 로컬 개발 환경은 정상 케이스 5~7초, 콜드스타트 10초 수준이었지만, Render 무료 티어(공유 CPU,
+# 훨씬 약함)에서는 25초로도 정상 요청이 끊기는 것이 확인되어 여유를 훨씬 크게 둔다.
+SIMULATION_TIMEOUT_SECONDS = 90.0
 
 app = FastAPI(
     title="온실 냉난방 시뮬레이션 API",

@@ -1066,7 +1066,7 @@ async function runSimulation(){
 
   try{
     const controller = new AbortController();
-    const clientTimeout = setTimeout(()=>controller.abort(), 30000); // 서버 504(25초)보다 여유를 둔 클라이언트측 안전장치
+    const clientTimeout = setTimeout(()=>controller.abort(), 100000); // 서버 504(90초)보다 여유를 둔 클라이언트측 안전장치
     let res;
     try{
       res = await fetch(`${API_BASE}/api/v1/simulate`, {
