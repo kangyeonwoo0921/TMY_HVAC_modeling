@@ -26,8 +26,8 @@ services:
       - key: DJANGO_DEBUG
         value: "False"
       - key: DJANGO_ALLOWED_HOSTS
-        value: smartfarm-dashboard.onrender.com
+        value: smartfarm-dashboard-ipq8.onrender.com
       - key: DJANGO_CSRF_TRUSTED_ORIGINS
-        value: https://smartfarm-dashboard.onrender.com
+        value: https://smartfarm-dashboard-ipq8.onrender.com
       - key: API_BASE_URL
-        value: https://smartfarm-api.onrender.com
+        value: https://smartfarm-api-dwuw.onrender.com
