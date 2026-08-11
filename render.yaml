@@ -1,7 +1,7 @@
 services:
   # FastAPI 물리 시뮬레이션 서버
   - type: web
-    name: smartfarm-api
+    name: jbnu-tmy-hvac-api
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
@@ -12,7 +12,7 @@ services:
 
   # Django 대시보드 (위 FastAPI 서버를 브라우저에서 직접 호출)
   - type: web
-    name: smartfarm-dashboard
+    name: jbnu-tmy-hvac-dashboard
     runtime: python
     plan: free
     rootDir: pbl/gh_dashboard_prj
@@ -26,8 +26,8 @@ services:
       - key: DJANGO_DEBUG
         value: "False"
       - key: DJANGO_ALLOWED_HOSTS
-        value: smartfarm-dashboard-ipq8.onrender.com
+        value: jbnu-tmy-hvac-dashboard.onrender.com
       - key: DJANGO_CSRF_TRUSTED_ORIGINS
-        value: https://smartfarm-dashboard-ipq8.onrender.com
+        value: https://jbnu-tmy-hvac-dashboard.onrender.com
       - key: API_BASE_URL
-        value: https://smartfarm-api-dwuw.onrender.com
+        value: https://jbnu-tmy-hvac-api.onrender.com
